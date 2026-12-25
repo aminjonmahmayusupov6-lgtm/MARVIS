@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: marvis-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: COHERE_API_KEY
+        sync: false
+      - key: NEURONAI_API_KEY
+        sync: false
+      - key: COHERE_MODEL
+        value: command-r-08-2024
+      - key: NEURONAI_BASE_URL
+        value: https://my.neuronai.uz/api/v1
+      - key: NEURONAI_VOICE_ID
+        value: kamron
